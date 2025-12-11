@@ -99,7 +99,7 @@ void haAutoDiscovery(String friendlyName, String unit, String deviceType, String
   deviceName.replace(" ", "_");
   deviceName.toLowerCase();
   doc["unique_id"] = deviceName + "_" + friendlyName;
-  doc["object_id"] = deviceName + "_" + friendlyName;
+  doc["default_entity_id"] = deviceName + "_" + friendlyName;
   if(_payload_format > 0) doc["value_template"] = "{{ value_json.value }}";
   doc["availability_topic"] = _mqtt_prefix.substring(0, _mqtt_prefix.length()-1);
   JsonObject device  = doc.createNestedObject("device");
@@ -266,7 +266,7 @@ void hadebugDevice(bool eraseMeter){
       doc["icon"] = "mdi:restart";
     }
     doc["unique_id"] = chanName;
-    doc["object_id"] = chanName;
+    doc["default_entity_id"] = chanName;
     doc["availability_topic"] = _mqtt_prefix.substring(0, _mqtt_prefix.length()-1);
     doc["value_template"] = "{{ value_json.value }}";
     JsonObject device  = doc.createNestedObject("device");
@@ -306,3 +306,4 @@ void hadebugDevice(bool eraseMeter){
   }
   pubMqtt("sys/devices/" + String(apSSID) + "/reboot", "{\"value\": \"off\"}", false);
 }
+
